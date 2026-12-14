@@ -6,21 +6,19 @@ on:
       - main
 
 env:
-  LOCAL_TAG: kybe-backend:latest
   REMOTE_TAG: reg.kybe.xyz/kybe-pub/kybe-backend
   REGISTRY_URL: reg.kybe.xyz
-  TAG: ${{ github.sha }}
+  TAG: latest
 
 jobs:
   deploy:
     name: Build, Push & Deploy Backend
     runs-on: self-hosted
     container:
-      image: ghcr.io/catthehacker/ubuntu:act-latest@sha256:236e7ea23d16ad5a5cff06d8092a0586eba4e99c6dd75b4ca825ac843e9ad554
+      image: git.kybe.xyz/2kybe3/ci/nixpkgs-ci:latest@sha256:1217b0290726594c1e86a955d5f9e30b7667e42a7bf33a8c62d37c90c8c79796
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: https://git.kybe.xyz/2kybe3/ci/actions/nix-setup@main
       - uses: https://git.kybe.xyz/2kybe3/ci/actions/attic-setup@main
         with:
           attic-token: ${{ secrets.ATTIC_TOKEN }}
@@ -28,21 +26,15 @@ jobs:
       - name: Build image
         run: nix build .#image -L -v --no-update-lock-file
 
-      - name: Load image
-        run: docker load < ./result
-
-      - name: Tag Docker image
-        run: docker tag ${{ env.LOCAL_TAG }} ${{ env.REMOTE_TAG }}
-
-      - name: Log in to private registry
-        uses: https://github.com/docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ${{ env.REGISTRY_URL }}
-          username: ${{ vars.REGISTRY_USER }}
-          password: ${{ secrets.REGISTRY_PASS }}
-
       - name: Push image
-        run: docker push ${{ env.REMOTE_TAG }}
+        env:
+          REGISTRY_USER: ${{ vars.REGISTRY_USER }}
+          REGISTRY_PASS: ${{ secrets.REGISTRY_PASS }}
+        run: |
+          nix run nixpkgs#skopeo -- copy \
+            --dest-creds "$REGISTRY_USER:$REGISTRY_PASS" \
+            docker-archive:./result \
+            docker://${{ env.REMOTE_TAG }}:${{ env.TAG }}
 
       - name: Copy docker-compose.yml to server
         uses: https://github.com/appleboy/ssh-action@c4f70287fc37c43b14b30b407224bbbc8e8c6327 # master
