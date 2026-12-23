@@ -359,14 +359,9 @@ fn load_or_generate_key(path: &str) -> anyhow::Result<PrivateKey> {
 const KEY_PATH: &str = "./config/ssh_host_ed25519";
 
 pub async fn init(_config: Arc<config::types::Config>) -> anyhow::Result<()> {
-    let key = load_or_generate_key(KEY_PATH)?;
-    let config = Arc::new(russh::server::Config {
-        inactivity_timeout: Some(std::time::Duration::from_secs(600)),
-        auth_rejection_time: std::time::Duration::from_secs(3),
-        auth_rejection_time_initial: Some(std::time::Duration::from_secs(0)),
-        keys: vec![key],
-        ..Default::default()
-    });
+    let mut config = russh::server::Config::default();
+    config.keys = vec![load_or_generate_key(KEY_PATH)?];
+    let config = Arc::new(config);
 
     let mut sh = Server {
         clients: Arc::new(Mutex::new(HashMap::new())),
