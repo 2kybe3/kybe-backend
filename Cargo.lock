@@ -1689,7 +1689,7 @@ dependencies = [
  "jni-sys",
  "log",
  "simd_cesu8",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "windows-link 0.100.0",
 ]
 
@@ -1791,7 +1791,7 @@ dependencies = [
  "serde_json",
  "serde_qs",
  "staticmap",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "tokio",
  "toml",
  "tower",
@@ -1874,7 +1874,7 @@ dependencies = [
  "memchr",
  "memmap2",
  "serde",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
 ]
 
 [[package]]
@@ -2170,7 +2170,7 @@ dependencies = [
  "log",
  "rand 0.10.5",
  "sha2",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "tokio",
  "windows",
  "windows-strings 0.5.1",
@@ -2514,7 +2514,7 @@ dependencies = [
  "rustc-hash",
  "rustls 0.23.49",
  "socket2 0.6.7",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "tokio",
  "tracing",
  "web-time",
@@ -2537,7 +2537,7 @@ dependencies = [
  "rustls 0.23.49",
  "rustls-pki-types",
  "slab",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "tinyvec",
  "tracing",
  "web-time",
@@ -2923,7 +2923,7 @@ dependencies = [
  "ssh-encoding",
  "ssh-key",
  "subtle",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "tokio",
  "typenum",
  "universal-hash",
@@ -3749,11 +3749,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.31"
+version = "2.0.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57fbff919f794f6ba95147b59dae8081ef492bc1074df2c8b37ce353e448a76c"
+checksum = "9e8694ddce8283bcba300341399ee0ec1700ca7765170f9b03f85e5ec829a35c"
 dependencies = [
- "thiserror-impl 2.0.31",
+ "thiserror-impl 2.0.32",
 ]
 
 [[package]]
@@ -3769,9 +3769,9 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.31"
+version = "2.0.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "297f3dfdf5dc109245ee931890ac18b1c6f7402c64f9d30f011c9130f85afe1e"
+checksum = "dfb610aeb9fc84e5366be6490386efb0ea1525a3a194ddb143c6b2bfe6478a79"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4105,7 +4105,7 @@ dependencies = [
  "governor",
  "http",
  "pin-project",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "tonic",
  "tower",
  "tracing",
@@ -4131,7 +4131,7 @@ checksum = "56e3fe0775abb70cbc66b077673efaa6dcaaf562728ff553d61e82537737a554"
 dependencies = [
  "crossbeam-channel",
  "symlink",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "time",
  "tracing-subscriber",
 ]
@@ -4212,7 +4212,7 @@ dependencies = [
  "parking_lot",
  "paste",
  "socket2 0.5.10",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "tracing",
  "trippy-packet",
  "trippy-privilege",
@@ -4227,7 +4227,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a750fbdfe9e97d1ee3f158dedfda6ed3e599f69e8e803f1cd5140db5775b849a"
 dependencies = [
  "itertools",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
 ]
 
 [[package]]
@@ -4239,7 +4239,7 @@ dependencies = [
  "caps",
  "nix 0.29.0",
  "paste",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "windows-sys 0.52.0",
 ]
 
